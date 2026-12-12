@@ -19,6 +19,7 @@ import NavigationHelper from "../navigation/navigation-helper";
 import MoveNoteDialog from "../note/components/move-note-dialog";
 import { RenameNoteDialog } from "../note/components/rename-dialog";
 import { useNoteFromURL } from "../note/hooks/use-note-from-url";
+import { FindInPage } from "../search/find-in-page";
 import SearchDialog from "../search/search-dialog";
 import { ClearTrashDialog } from "../trash/components/clear-trash-dialog";
 import { WindowSettingsApplier } from "./always-on-top";
@@ -62,6 +63,7 @@ export function Layout() {
                 isSidebarCollapsed && "m-0 rounded-none border-0",
               )}
             >
+              <FindInPage />
               <SearchDialog />
               <ShortcutsDialog />
               <MoveNoteDialog />
