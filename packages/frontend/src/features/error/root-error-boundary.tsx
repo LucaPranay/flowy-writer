@@ -71,7 +71,7 @@ const DwErrorView = ({
             variant="secondary"
             onClick={() =>
               window.open(
-                "https://github.com/LucaPranay/customix-writer/issues",
+                "https://github.com/LucaPranay/flowy-writer/issues",
                 "_blank",
               )
             }

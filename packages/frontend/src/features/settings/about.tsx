@@ -95,19 +95,19 @@ export default function About() {
             {t("settings.about.checkUpdates")}
           </a>
         )}
-        <AboutButton href="https://github.com/LucaPranay/customix-writer">
+        <AboutButton href="https://github.com/LucaPranay/flowy-writer">
           <Code2 size={18} />
           {t("settings.about.sourceCode")}
         </AboutButton>
-        <AboutButton href="https://github.com/LucaPranay/customix-writer#readme">
+        <AboutButton href="https://github.com/LucaPranay/flowy-writer#readme">
           <ArrowUpRightFromSquare size={18} />
           {t("settings.about.website")}
         </AboutButton>
-        <AboutButton href="https://github.com/LucaPranay/customix-writer#privacy">
+        <AboutButton href="https://github.com/LucaPranay/flowy-writer#privacy">
           <Lock size={18} />
           {t("settings.about.privacy")}
         </AboutButton>
-        <AboutButton href="https://github.com/LucaPranay/customix-writer/blob/main/LICENSE">
+        <AboutButton href="https://github.com/LucaPranay/flowy-writer/blob/main/LICENSE">
           <Scale size={18} />
           {t("settings.about.license")}
         </AboutButton>

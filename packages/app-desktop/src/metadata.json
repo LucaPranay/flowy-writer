@@ -1,9 +1,9 @@
 {
   "preloadScriptPath": "preload.js",
   "webcontentsUrl": "../dist/index.html",
-  "websiteUrl": "https://github.com/LucaPranay/customix-writer",
-  "documentationUrl": "https://github.com/LucaPranay/customix-writer#features",
-  "reportBugsUrl": "https://github.com/LucaPranay/customix-writer/issues",
+  "websiteUrl": "https://github.com/LucaPranay/flowy-writer",
+  "documentationUrl": "https://github.com/LucaPranay/flowy-writer#features",
+  "reportBugsUrl": "https://github.com/LucaPranay/flowy-writer/issues",
   "icons": {
     "development": "../resources/darkwrite_icon.png"
   },
