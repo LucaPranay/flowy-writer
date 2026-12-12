@@ -17,6 +17,7 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
         label: "Search pages (or add a link to selected text)",
         keys: "Ctrl+K",
       },
+      { label: "Find text in the open page", keys: "Ctrl+F" },
       { label: "Show or hide the sidebar", keys: "Alt+B" },
       { label: "Go back", keys: "Ctrl+[" },
       { label: "Go forward", keys: "Ctrl+]" },
