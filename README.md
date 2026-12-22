@@ -81,7 +81,7 @@ Flowy Writer is free. If it is useful to you, you can [make a donation](DONATE.m
 
 ## Credits and license
 
-Flowy Writer is a changed copy of Darkwrite by astudentinearth. It is not the official Darkwrite, and its author has not reviewed these changes.
+Flowy Writer is a changed copy of Darkwrite by astudentinearth. It is not the official Darkwrite.
 
 GNU Affero General Public License, version 3 or later, the same as Darkwrite. The source of this build is this repository.
 
