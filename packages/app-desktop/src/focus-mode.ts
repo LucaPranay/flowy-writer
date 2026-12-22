@@ -29,13 +29,13 @@ let saved: { opacity: number; onTop: boolean } | null = null;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function cssFor({ blur, dim }: Look) {
-  return `document.documentElement.style.setProperty('--b','${clamp(blur, 0, 80)}px');document.documentElement.style.setProperty('--d','${clamp(dim, 0, 95) / 100}');`;
+  return `document.documentElement.style.setProperty('--b','${clamp(blur, 0, 80)}px');document.documentElement.style.setProperty('--d','${clamp(dim, 0, 100) / 100}');`;
 }
 
 function pageFor(image: string, current: Look) {
   return `<!doctype html><meta charset="utf-8"><title>Focus</title>
 <style>
-:root{--b:${clamp(current.blur, 0, 80)}px;--d:${clamp(current.dim, 0, 95) / 100}}
+:root{--b:${clamp(current.blur, 0, 80)}px;--d:${clamp(current.dim, 0, 100) / 100}}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:default;user-select:none}
 #p{position:fixed;inset:-6%;background:url("${image}") center/cover no-repeat;filter:blur(var(--b))}
 #d{position:fixed;inset:0;background:#000;opacity:var(--d)}
@@ -47,7 +47,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:default;us
 function livePage({ dim }: Look) {
   return `<!doctype html><meta charset="utf-8"><title>Focus</title>
 <style>
-:root{--d:${clamp(dim, 0, 95) / 100}}
+:root{--d:${clamp(dim, 0, 100) / 100}}
 html,body{margin:0;height:100%;overflow:hidden;background:transparent;cursor:default;user-select:none}
 #d{position:fixed;inset:0;background:#000;opacity:var(--d)}
 </style><div id="d"></div>
@@ -91,7 +91,7 @@ export function setFocusLook(next: Look) {
   const changedKind = look.live !== Boolean(next.live);
   look = {
     blur: clamp(next.blur, 0, 80),
-    dim: clamp(next.dim, 0, 95),
+    dim: clamp(next.dim, 0, 100),
     live: Boolean(next.live),
     see: clamp(next.see, 0, 90),
   };
