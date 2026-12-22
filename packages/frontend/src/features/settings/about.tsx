@@ -1,6 +1,7 @@
 import {
   ArrowUpRightFromSquare,
   Code2,
+  Heart,
   Lock,
   RotateCw,
   Scale,
@@ -95,6 +96,16 @@ export default function About() {
             {t("settings.about.checkUpdates")}
           </a>
         )}
+        {/* custom: opens the donations page */}
+        <a
+          href="https://github.com/LucaPranay/flowy-writer/blob/main/DONATE.md"
+          target="_blank"
+          rel="noreferrer"
+          className="col-span-2 px-3 py-2 bg-view-2 top-highlight rounded-lg hover:underline flex items-center gap-2 justify-center"
+        >
+          <Heart size={18} className="text-primary-text" />
+          Support Flowy Writer
+        </a>
         <AboutButton href="https://github.com/LucaPranay/flowy-writer">
           <Code2 size={18} />
           {t("settings.about.sourceCode")}

@@ -66,15 +66,31 @@ function placeHandle(editor: Editor, pos: number) {
   const dom = editor.view.nodeDOM(pos);
   const rtl =
     dom instanceof HTMLElement && getComputedStyle(dom).direction === "rtl";
+  // custom: the number or bullet of a list item is drawn outside the item's
+  // box, so the handle goes outside the whole list instead
+  const item = dom instanceof HTMLElement && dom.tagName === "LI" ? dom : null;
+  const list =
+    item && getComputedStyle(item).listStyleType !== "none"
+      ? item.parentElement
+      : null;
   if (!rtl) {
-    handle.style.setProperty("--handle-nudge", "-3px");
+    const gap =
+      item && list
+        ? Math.max(
+            0,
+            item.getBoundingClientRect().left -
+              list.getBoundingClientRect().left,
+          )
+        : 0;
+    handle.style.setProperty("--handle-nudge", `${-3 - gap}px`);
     return;
   }
   // the library puts the handle at the left edge of the block: measure it
   // without the nudge, then move it to the right edge of the block
   handle.style.setProperty("--handle-nudge", "0px");
   const base = handle.getBoundingClientRect();
-  const blockRight = (dom as HTMLElement).getBoundingClientRect().right;
+  const blockRight = (list ?? (dom as HTMLElement)).getBoundingClientRect()
+    .right;
   const target = Math.min(blockRight + 3, window.innerWidth - base.width - 2);
   handle.style.setProperty("--handle-nudge", `${target - base.left}px`);
 }

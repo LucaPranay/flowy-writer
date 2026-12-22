@@ -8,7 +8,7 @@
   "homepage": "https://github.com/LucaPranay/flowy-writer",
   "productName": "Flowy Writer",
   "private": true,
-  "version": "1.18.1",
+  "version": "1.19.0",
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "main": "dist-electron/main.js",

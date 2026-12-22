@@ -1,8 +1,10 @@
-import type { NoteCustomization } from "@darkwrite/common";
+import type { NoteCustomization, NoteStyle } from "@darkwrite/common";
 import { useMemo } from "react";
+import { settingsSlice } from "@/features/settings/store/settings-slice";
 import { useAppDispatch } from "@/features/store/hooks";
 import type { AppDispatch } from "@/features/store/types";
 import type { EditorContent } from "../types";
+import { MARKDOWN_STYLE_ID } from "./editor-selectors";
 import { editorSlice, type FormattingState } from "./editor-slice";
 
 /** @deprecated WHAT ABOUT JUST USING THE SLICE ACTIONS?? */
@@ -11,6 +13,15 @@ export const getEditorActions = (dispatch: AppDispatch) => ({
     noteId: string,
     customizations: Partial<NoteCustomization>,
   ) {
+    // custom: a .md file shown read only has its look in the settings
+    if (noteId === MARKDOWN_STYLE_ID) {
+      dispatch(
+        settingsSlice.actions.update({
+          editor: { markdownStyle: customizations as NoteStyle },
+        }),
+      );
+      return;
+    }
     dispatch(
       editorSlice.actions.updateDocumentCustomizations({
         noteId,

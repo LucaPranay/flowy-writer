@@ -1,9 +1,8 @@
 import type { FontStyle } from "@darkwrite/common";
-import { useNoteFromURL } from "@/features/note/hooks/use-note-from-url";
+
 import { useEditorActions } from "./store/editor-actions";
 
-export default function useStylePopover() {
-  const noteId = useNoteFromURL();
+export default function useStylePopover(noteId: string) {
   const { setEditorCustomizations } = useEditorActions();
   const setFont = (fontStyle: FontStyle, customFont?: string) => {
     if (!noteId) return;

@@ -32,7 +32,8 @@ export default function DynamicTextarea(props: DynamicTextareaProps) {
     adjustHeight();
     requestAnimationFrame(() => {
       if (autoFocus && ref.current) {
-        ref.current.focus();
+        // custom: focusing must not move the page
+        ref.current.focus({ preventScroll: true });
         ref.current.setSelectionRange(
           ref.current.value.length,
           ref.current.value.length,
