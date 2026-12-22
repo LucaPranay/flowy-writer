@@ -635,7 +635,7 @@ msgid "editor.customizations.lineSpacing"
 msgstr "Line spacing"
 
 msgid "editor.customizations.spacingAllNotes"
-msgstr "These four sliders apply to all notes"
+msgstr "Reset margin and spacing"
 
 msgid "editor.customizations.spacingReset"
 msgstr "Reset these four to the default values"

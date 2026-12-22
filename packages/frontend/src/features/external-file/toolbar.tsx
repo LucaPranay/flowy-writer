@@ -5,6 +5,7 @@ import { TextTooltip } from "@/components/ui/tooltip";
 import { MARKDOWN_STYLE_ID } from "../editor/store/editor-selectors";
 import StylePopover from "../editor/style-popover";
 import { useNoteExport } from "../export/note-exporter";
+import FocusModeToggle from "../layout/focus-mode";
 import { exportShownFile, useEditCopy, useNoteSource } from "./actions";
 
 const EDIT_LABEL = "Read only. Click to edit a copy in Flowy Writer";
@@ -28,6 +29,7 @@ export function ExternalFileToolbar() {
           <IconFileExport size={20} />
         </HeaderbarButton>
       </TextTooltip>
+      <FocusModeToggle />
       <StylePopover id={MARKDOWN_STYLE_ID} />
     </div>
   );

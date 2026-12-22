@@ -52,6 +52,15 @@ export const selectNoteIdsByParentId = createSelector(
   { memoize: weakMapMemoize },
 );
 
+/** custom: how many pages sit directly under a note (for the sidebar) */
+export const selectSubpageCount = (state: RootState, id: string) => {
+  let count = 0;
+  for (const note of selectAllNotes(state)) {
+    if (note.parentId === id && !note.isTrashed) count++;
+  }
+  return count;
+};
+
 export const selectNotesForSearch = createSelector(
   [selectCurrentWorkspaceId, selectAllNotes],
   (workspaceId, notes) =>

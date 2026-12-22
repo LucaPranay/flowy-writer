@@ -216,6 +216,14 @@ export interface IExternalFileAPI {
   ) => ApiResult<string | undefined>;
 }
 
+/** custom: how the screen behind the window looks in focus mode */
+export type FocusLook = {
+  blur: number;
+  dim: number;
+  live: boolean;
+  see: number;
+};
+
 export type DarkwriteIPCBridge = {
   /** custom: opening .md files from Windows */
   externalFile: IExternalFileAPI;
@@ -237,9 +245,9 @@ export type DarkwriteIPCBridge = {
   /** custom: transparency of the whole window, 20 to 100 percent */
   setWindowOpacity: (percent: number) => NoReturn;
   /** custom: focus mode, a blurred and darkened picture of the screens behind the window */
-  setFocusMode: (on: boolean, blur: number, dim: number) => NoReturn;
+  setFocusMode: (on: boolean, look: FocusLook) => NoReturn;
   /** custom: blur in px and darkness in percent of the focus mode picture */
-  setFocusLook: (blur: number, dim: number) => NoReturn;
+  setFocusLook: (look: FocusLook) => NoReturn;
   /** custom: the words the user added to the spell check dictionary */
   listDictionaryWords: () => ApiResult<string[]>;
   /** custom: takes a word out of the spell check dictionary of the user */

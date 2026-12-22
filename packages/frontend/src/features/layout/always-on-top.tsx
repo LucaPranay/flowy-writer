@@ -7,11 +7,18 @@ import { TextTooltip } from "@/components/ui/tooltip";
 import { useEditorSettings } from "@/features/settings/hooks/use-settings";
 import { useSettingsActions } from "@/features/settings/store/settings-actions";
 import { cn } from "@/lib/utils";
+import { focusLookFrom } from "./focus-mode";
 
 /** Sends the saved pin and transparency to the window; mounted once. */
 export function WindowSettingsApplier() {
-  const { alwaysOnTop, windowOpacity, focusBlur, focusDim } =
-    useEditorSettings();
+  const {
+    alwaysOnTop,
+    windowOpacity,
+    focusBlur,
+    focusDim,
+    focusLive,
+    focusSee,
+  } = useEditorSettings();
   useEffect(() => {
     window.api?.setAlwaysOnTop?.(Boolean(alwaysOnTop));
   }, [alwaysOnTop]);
@@ -20,8 +27,10 @@ export function WindowSettingsApplier() {
   }, [windowOpacity]);
   // custom: the blur and darkness of the focus mode change live
   useEffect(() => {
-    window.api?.setFocusLook?.(focusBlur ?? 20, focusDim ?? 40);
-  }, [focusBlur, focusDim]);
+    window.api?.setFocusLook?.(
+      focusLookFrom({ focusBlur, focusDim, focusLive, focusSee }),
+    );
+  }, [focusBlur, focusDim, focusLive, focusSee]);
   return null;
 }
 

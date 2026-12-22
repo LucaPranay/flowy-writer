@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { toggleSidebar } from "@/context/local-state";
 import { openShortcuts } from "@/features/help/shortcuts";
-import { toggleFocusMode } from "@/features/layout/focus-mode";
+import { focusLookFrom, toggleFocusMode } from "@/features/layout/focus-mode";
 import {
   getCurrentNoteIdFromPath,
   navigateToNote,
@@ -67,8 +67,7 @@ export const useShortcuts = () => {
       } else if (cmdShift("f")) {
         // custom: Ctrl+Shift+F switches the focus mode (blurred screen behind the window)
         e.preventDefault();
-        const { focusBlur, focusDim } = getSettings().editor;
-        toggleFocusMode(focusBlur ?? 20, focusDim ?? 40);
+        toggleFocusMode(focusLookFrom(getSettings().editor));
       } else if (cmdShift("u")) {
         // custom: Ctrl+Shift+U goes up one level in the page tree (as in Notion)
         e.preventDefault();

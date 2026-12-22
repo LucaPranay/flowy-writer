@@ -5,6 +5,7 @@ import {
   type DarkwriteIPCBridge,
   type DarkwriteUserSettings,
   type DwError,
+  type FocusLook,
   panic,
 } from "@darkwrite/common";
 import { app, BrowserWindow, dialog, protocol, shell } from "electron";
@@ -174,14 +175,14 @@ export async function init() {
       return okAsync();
     }),
     // custom: focus mode (see focus-mode.ts)
-    setFocusMode: handler((on: boolean, blur: number, dim: number) => {
-      setFocusLook(blur, dim);
+    setFocusMode: handler((on: boolean, look: FocusLook) => {
+      setFocusLook(look);
       // runs on its own: the picture takes a moment, the page is told when it is on
       if (win) void setFocusMode(win, Boolean(on));
       return okAsync();
     }),
-    setFocusLook: handler((blur: number, dim: number) => {
-      setFocusLook(blur, dim);
+    setFocusLook: handler((look: FocusLook) => {
+      setFocusLook(look);
       return okAsync();
     }),
     // custom: the words of the user dictionary, and taking one out again

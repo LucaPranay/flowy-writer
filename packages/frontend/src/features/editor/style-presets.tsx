@@ -1,7 +1,7 @@
 // custom: three saved looks at the top of the brush menu. Holding a button saves
 // everything in the menu into it; a click brings that look back, on the open
 // note and as the default for notes that have no own font or colours.
-import { FontStyle, type StylePreset } from "@darkwrite/common";
+import { FONT_VARS, FontStyle, type StylePreset } from "@darkwrite/common";
 import { useEffect, useRef, useState } from "react";
 import { useEditorSettings } from "@/features/settings/hooks/use-settings";
 import { useSettingsActions } from "@/features/settings/store/settings-actions";
@@ -13,6 +13,12 @@ import { getTextZoom, setTextZoom } from "./text-zoom";
 
 const HOLD_MS = 700;
 const SLOTS = [0, 1, 2];
+
+/** the font of a saved look, so its button is written in it */
+function fontOf({ font, customFont }: StylePreset) {
+  if (font === FontStyle.CUSTOM && customFont) return customFont;
+  return `var(${FONT_VARS[font]})`;
+}
 
 export function StylePresets({ noteId }: { noteId: string }) {
   const store = useAppStore();
@@ -136,7 +142,8 @@ export function StylePresets({ noteId }: { noteId: string }) {
               }}
               className={cn(
                 // a clear outline, also for the buttons still empty
-                "relative overflow-hidden rounded-lg border border-foreground/35 bg-foreground/5 px-2 py-1.5 text-sm font-medium select-none hover:border-primary cursor-pointer",
+                // fixed height: an unusual font must not stretch the button
+                "h-9 leading-none relative overflow-hidden rounded-lg border border-foreground/35 bg-foreground/5 px-2 py-1.5 text-sm font-medium select-none hover:border-primary cursor-pointer",
                 !preset && "border-dashed",
               )}
             >
@@ -149,7 +156,18 @@ export function StylePresets({ noteId }: { noteId: string }) {
                     holding === slot ? `width ${HOLD_MS}ms linear` : "none",
                 }}
               />
-              <span className={cn("relative", !preset && "opacity-75")}>
+              <span
+                className={cn(
+                  "relative block truncate py-1",
+                  !preset && "opacity-75",
+                )}
+                // every font gets the same height of small letters
+                style={
+                  preset
+                    ? { fontFamily: fontOf(preset), fontSizeAdjust: "0.52" }
+                    : undefined
+                }
+              >
                 {saved === slot ? "Saved ✓" : `Style ${slot + 1}`}
               </span>
             </button>
