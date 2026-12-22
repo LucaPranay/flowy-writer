@@ -19,9 +19,10 @@ export function FocusModeSettings() {
         <div className="flex flex-col gap-1 min-w-0">
           <Label htmlFor="switch-focus-mode">Focus mode</Label>
           <p className="text-sm text-foreground/70">
-            Blurs and darkens everything on the screen except this window. It
-            ends with a click on the blur or when you leave this window.
-            Shortcut: Ctrl+Shift+F.
+            Blurs and darkens everything on the screen except this window.
+            Switch it off with the Windows key or with the square button with
+            the wave in the top bar. A click on the blur, leaving this window or
+            Ctrl+Shift+F also end it.
           </p>
         </div>
         <Switch
@@ -51,7 +52,7 @@ export function FocusModeSettings() {
       </div>
       <p className="text-sm text-foreground/70">
         {settings.focusLive
-          ? "What moves behind the window keeps moving. Windows sets how strong the blur is. It needs the Transparency effects of Windows to be on."
+          ? "What moves behind the window keeps moving. Windows controls this blur, so its strength cannot be set here. Still picture lets you set it. It needs the Transparency effects of Windows to be on."
           : "A picture taken when you switch it on, so what moves behind the window stands still. You choose how strong the blur is."}
       </p>
       {settings.focusLive ? (
@@ -84,7 +85,7 @@ export function FocusModeSettings() {
         label="Darkness"
         value={settings.focusDim ?? 40}
         min={0}
-        max={90}
+        max={100}
         unit="%"
         onChange={(value) =>
           updateSettingsDebounced({ editor: { focusDim: value } })
