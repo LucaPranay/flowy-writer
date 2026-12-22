@@ -38,6 +38,18 @@ Set the font, colors, margins, line and paragraph spacing, text size and window 
   <img src="res/flowy/styles.png" alt="The appearance menu with the three style buttons">
 </p>
 
+## 🌊 Focus mode
+
+One button blurs and darkens everything on the screen except your notes. Choose a still picture, where you set how strong the blur is, or the live blur of Windows, where what is behind keeps moving.
+
+<p align="center">
+  <img src="res/flowy/focus-still.webp" alt="Focus mode with a still picture: the desktop blurred and darkened behind Flowy Writer">
+</p>
+
+<p align="center">
+  <img src="res/flowy/focus-live.webp" alt="Focus mode with live blur: a web page darkened behind Flowy Writer, with its settings open">
+</p>
+
 ## 📄 Read your .md files
 
 Open a Markdown file and it shows read only, so nothing changes by accident. One click makes a copy you can edit, and you can export it back as a .md file.
