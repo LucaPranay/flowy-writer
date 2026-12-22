@@ -16,7 +16,9 @@
 
 # Flowy Writer
 
-A calm notes app for Windows that works offline and keeps your notes on your PC. It is built on [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth.
+A calm notes app for Windows that works offline and keeps your notes on your PC.
+
+Flowy Writer is built from the open source code of [Darkwrite](https://github.com/astudentinearth/darkwrite), a notes app made by astudentinearth. This version adds focus mode, saved looks, a zoom for the note text and a read-only view for .md files, among other changes.
 
 - No account, no subscription, no ads, no tracking.
 - Your notes are stored on your own computer.
