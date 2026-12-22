@@ -12,12 +12,12 @@ import { BrowserWindow, type Display, desktopCapturer, screen } from "electron";
 import log from "electron-log";
 import { WindowEvent } from "./types/window-events";
 
-type Look = { blur: number; dim: number };
+type Look = { blur: number; dim: number; live: boolean; see: number };
 
 const clamp = (value: number, min: number, max: number) =>
   Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min;
 
-let look: Look = { blur: 20, dim: 40 };
+let look: Look = { blur: 20, dim: 40, live: false, see: 0 };
 let overlays: BrowserWindow[] = [];
 let owner: BrowserWindow | null = null;
 let busy = false;
@@ -42,6 +42,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:default;us
 </style><div id="p"></div><div id="d"></div>
 <script>document.addEventListener('mousedown',()=>console.log('flowy-focus-click'));</script>`;
 }
+
+// the live variant: Windows blurs what is behind, the page only darkens it
+function livePage({ dim }: Look) {
+  return `<!doctype html><meta charset="utf-8"><title>Focus</title>
+<style>
+:root{--d:${clamp(dim, 0, 95) / 100}}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;cursor:default;user-select:none}
+#d{position:fixed;inset:0;background:#000;opacity:var(--d)}
+</style><div id="d"></div>
+<script>document.addEventListener('mousedown',()=>console.log('flowy-focus-click'));</script>`;
+}
+
+const opacityFor = ({ see }: Look) => 1 - clamp(see, 0, 90) / 100;
 
 function send(on: boolean) {
   if (owner && !owner.isDestroyed()) {
@@ -74,10 +87,24 @@ export function stopFocusMode(reason = "switched off") {
 }
 
 /** Changes the blur and darkness; shown at once when the mode is on. */
-export function setFocusLook(blur: number, dim: number) {
-  look = { blur: clamp(blur, 0, 80), dim: clamp(dim, 0, 95) };
+export function setFocusLook(next: Look) {
+  const changedKind = look.live !== Boolean(next.live);
+  look = {
+    blur: clamp(next.blur, 0, 80),
+    dim: clamp(next.dim, 0, 95),
+    live: Boolean(next.live),
+    see: clamp(next.see, 0, 90),
+  };
+  // the other kind of blur needs new windows
+  if (changedKind && active && owner && !owner.isDestroyed()) {
+    const win = owner;
+    stopFocusMode("other kind of blur");
+    void startFocusMode(win);
+    return;
+  }
   for (const overlay of overlays) {
     if (!overlay.isDestroyed()) {
+      if (look.live) overlay.setOpacity(opacityFor(look));
       overlay.webContents.executeJavaScript(cssFor(look)).catch(() => {});
     }
   }
@@ -106,32 +133,43 @@ export async function startFocusMode(win: BrowserWindow) {
     const displays = screen.getAllDisplays();
     const size = thumbFor(displays[0]);
     saved = { opacity: win.getOpacity(), onTop: win.isAlwaysOnTop() };
-    // the window is made invisible for a moment so it is not in the picture
-    win.setOpacity(0);
-    await sleep(160);
-    const sources = await desktopCapturer.getSources({
-      types: ["screen"],
-      thumbnailSize: {
-        width: Math.max(...displays.map((d) => thumbFor(d).width), size.width),
-        height: Math.max(
-          ...displays.map((d) => thumbFor(d).height),
-          size.height,
-        ),
-      },
-    });
+    const live = look.live;
+    let sources: Electron.DesktopCapturerSource[] = [];
+    if (!live) {
+      // the window is made invisible for a moment so it is not in the picture
+      win.setOpacity(0);
+      await sleep(160);
+      sources = await desktopCapturer.getSources({
+        types: ["screen"],
+        thumbnailSize: {
+          width: Math.max(
+            ...displays.map((d) => thumbFor(d).width),
+            size.width,
+          ),
+          height: Math.max(
+            ...displays.map((d) => thumbFor(d).height),
+            size.height,
+          ),
+        },
+      });
+    }
     folder = join(tmpdir(), `flowy-focus-${process.pid}-${Date.now()}`);
     mkdirSync(folder, { recursive: true });
 
     const ready: Promise<void>[] = [];
     displays.forEach((display, index) => {
-      const source =
-        sources.find((s) => s.display_id === String(display.id)) ??
-        sources[index];
-      if (!source || source.thumbnail.isEmpty()) return;
-      const image = join(folder, `screen-${index}.jpg`);
-      writeFileSync(image, source.thumbnail.toJPEG(70));
       const page = join(folder, `screen-${index}.html`);
-      writeFileSync(page, pageFor(pathToFileURL(image).href, look));
+      if (live) {
+        writeFileSync(page, livePage(look));
+      } else {
+        const source =
+          sources.find((s) => s.display_id === String(display.id)) ??
+          sources[index];
+        if (!source || source.thumbnail.isEmpty()) return;
+        const image = join(folder, `screen-${index}.jpg`);
+        writeFileSync(image, source.thumbnail.toJPEG(70));
+        writeFileSync(page, pageFor(pathToFileURL(image).href, look));
+      }
       const overlay = new BrowserWindow({
         x: display.bounds.x,
         y: display.bounds.y,
@@ -148,10 +186,12 @@ export async function startFocusMode(win: BrowserWindow) {
         skipTaskbar: true,
         hasShadow: false,
         show: false,
-        backgroundColor: "#000000",
+        backgroundColor: live ? "#00000000" : "#000000",
+        ...(live && { backgroundMaterial: "acrylic" as const }),
         webPreferences: { sandbox: true },
       });
       overlay.setMenu(null);
+      if (live) overlay.setOpacity(opacityFor(look));
       overlay.setAlwaysOnTop(true, "screen-saver");
       overlay.webContents.on("console-message", (event) => {
         // the page reports a click on the blur like this

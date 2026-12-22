@@ -58,6 +58,10 @@ export const DEFAULT_EDITOR_SETTINGS = {
   focusBlur: 20 as number,
   /** custom: focus mode: how dark the screen behind the window is, in percent */
   focusDim: 40 as number,
+  /** custom: focus mode uses the live blur of Windows instead of a still picture */
+  focusLive: false as boolean,
+  /** custom: how much the live blur lets the sharp screen through, in percent */
+  focusSee: 0 as number,
 };
 
 export const DEFAULT_CLIENT_SETTINGS = {

@@ -67,18 +67,33 @@ export function useFocusMode() {
   );
 }
 
-/** Switches the mode on or off with the given blur (px) and darkness (percent). */
-export function toggleFocusMode(blur: number, dim: number) {
+/** the look chosen in Settings, in the form the main program takes */
+export function focusLookFrom(settings: {
+  focusBlur?: number;
+  focusDim?: number;
+  focusLive?: boolean;
+  focusSee?: number;
+}) {
+  return {
+    blur: settings.focusBlur ?? 20,
+    dim: settings.focusDim ?? 40,
+    live: settings.focusLive ?? false,
+    see: settings.focusSee ?? 0,
+  };
+}
+
+/** Switches the mode on or off with the given look. */
+export function toggleFocusMode(look: ReturnType<typeof focusLookFrom>) {
   wire();
   const next = !on;
-  window.api?.setFocusMode?.(next, blur, dim);
+  window.api?.setFocusMode?.(next, look);
   // it is switched on when the main program says so (the picture takes a moment)
   if (!next) setOn(false);
 }
 
 export function useToggleFocusMode() {
-  const { focusBlur, focusDim } = useEditorSettings();
-  return () => toggleFocusMode(focusBlur ?? 20, focusDim ?? 40);
+  const settings = useEditorSettings();
+  return () => toggleFocusMode(focusLookFrom(settings));
 }
 
 export default function FocusModeToggle() {
