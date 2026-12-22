@@ -18,7 +18,7 @@
 
 A calm notes app for Windows that works offline and keeps your notes on your PC.
 
-Flowy Writer is built from the open source code of [Darkwrite](https://github.com/astudentinearth/darkwrite), a notes app made by astudentinearth. This version adds focus mode, saved looks, a zoom for the note text and a read-only view for .md files, among other changes.
+Flowy Writer started from the code of [Darkwrite](https://github.com/astudentinearth/darkwrite), a notes app by astudentinearth. Since then it has gained focus mode, saved looks, a zoom for the note text and a read-only view for .md files, among other things.
 
 - No account, no subscription, no ads, no tracking.
 - Your notes are stored on your own computer.
@@ -81,7 +81,7 @@ Flowy Writer is free. If it is useful to you, you can [make a donation](DONATE.m
 
 ## Credits and license
 
-Flowy Writer is a changed copy of Darkwrite by astudentinearth. It is not the official Darkwrite.
+Flowy Writer was first created in 2026 from the code of Darkwrite by astudentinearth. It has been changed and extended a lot since.
 
 GNU Affero General Public License, version 3 or later, the same as Darkwrite. The source of this build is this repository.
 
