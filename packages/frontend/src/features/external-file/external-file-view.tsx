@@ -2,7 +2,7 @@
 // the file is not touched.
 import { type ExternalFile, getEmbedUrl } from "@darkwrite/common";
 import { Tiptap, useEditor } from "@tiptap/react";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { Navigate } from "react-router-dom";
 import ConstrainedWidth from "@/features/editor/constrained-width";
 import {
@@ -15,8 +15,15 @@ import {
   DefaultEditorExtensions,
   ImageExtension,
 } from "@/features/editor/extensions";
+import { useEditorView } from "@/features/editor/hooks/use-editor-options";
+import { useScrollMemory } from "@/features/editor/hooks/use-scroll-memory";
+import {
+  MARKDOWN_STYLE_ID,
+  selectIsWidePage,
+} from "@/features/editor/store/editor-selectors";
 import { TextDirection } from "@/features/editor/types";
 import { markdownToDocument } from "@/features/export/serializers";
+import { useAppSelector } from "@/features/store/hooks";
 import { ShowFileLink } from "./file-notice";
 import { useExternalFile } from "./store";
 import "@/features/editor/css/editor.css";
@@ -38,7 +45,14 @@ const readOnlyContext: IDarkwriteEditorContext = {
 
 function ReadOnlyDocument({ file }: { file: ExternalFile }) {
   const content = useMemo(() => markdownToDocument(file.content), [file]);
-  const outerMargin = usePageSpacingVariables("");
+  // the look chosen with the brush: font, colours, width
+  const { style } = useEditorView(MARKDOWN_STYLE_ID, true);
+  const widePage = useAppSelector((s) =>
+    selectIsWidePage(s, MARKDOWN_STYLE_ID),
+  );
+  const outerMargin = usePageSpacingVariables(MARKDOWN_STYLE_ID);
+  const page = useRef<HTMLDivElement>(null);
+  useScrollMemory(`file:${file.path}`, page);
   const editor = useEditor({
     extensions: [
       ...DefaultEditorExtensions,
@@ -58,11 +72,16 @@ function ReadOnlyDocument({ file }: { file: ExternalFile }) {
   return (
     <DarkwriteEditorContext.Provider value={readOnlyContext}>
       <div
+        ref={page}
         data-editor-boundary="true"
         className="flex items-center flex-col editor-fade-in min-h-full relative"
-        style={{ paddingInline: `${outerMargin}px` }}
+        style={{ ...style, paddingInline: `${outerMargin}px` }}
       >
-        <ConstrainedWidth usePageMargin className="flex flex-col gap-2 py-12">
+        <ConstrainedWidth
+          fill={widePage}
+          usePageMargin
+          className="flex flex-col gap-2 py-12"
+        >
           <div style={{ paddingInline: "var(--dw-text-inset)" }}>
             <h1 className="text-4xl font-bold font-title break-words">
               {file.name}

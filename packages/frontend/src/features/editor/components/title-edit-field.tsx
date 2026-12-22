@@ -8,6 +8,7 @@ import { useTitleUpdater } from "@/features/note/store/update-note";
 import { useAppSelector } from "@/features/store/hooks";
 import { emitEditorEvent } from "../event/editor-bus";
 import { EditorEventType } from "../event/types";
+import { hasSavedScroll } from "../hooks/use-scroll-memory";
 import { UtilityNodes } from "../node-types";
 
 export function TitleEditField() {
@@ -22,7 +23,8 @@ export function TitleEditField() {
       defaultValue={title}
       preventNewline
       placeholder={t("defaults.pageTitle")}
-      autoFocus
+      // custom: a page that reopens further down is not pulled back to its title
+      autoFocus={!hasSavedScroll(noteId)}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           emitEditorEvent({

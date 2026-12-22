@@ -1,5 +1,5 @@
 import { getEmbedUrl } from "@darkwrite/common";
-import { use, useEffect } from "react";
+import { use, useEffect, useRef } from "react";
 import { useLocalStore } from "@/context/local-state";
 import { useNoteFromURL } from "@/features/note/hooks/use-note-from-url";
 import { navigateToNote } from "../navigation/navigator";
@@ -12,6 +12,7 @@ import { useSlashCommand } from "./extensions";
 import EditorHeader from "./header";
 import { useDocumentById } from "./hooks/use-document";
 import { useEditorOptions, useEditorView } from "./hooks/use-editor-options";
+import { useScrollMemory } from "./hooks/use-scroll-memory";
 import { EditorContext } from "./store/editor-context";
 import {
   selectEditorContent,
@@ -102,9 +103,12 @@ export function EditorView({ noteId }: { noteId: string }) {
   const spellcheck = useLocalStore((s) => s.useSpellcheck);
   const { style } = useEditorView(noteId, true);
   const outerMargin = usePageSpacingVariables(noteId);
+  const page = useRef<HTMLDivElement>(null);
+  useScrollMemory(noteId, page);
 
   return (
     <div
+      ref={page}
       data-editor-boundary="true"
       className="flex items-center flex-col editor-fade-in min-h-full relative gap-2"
       style={{ ...style, paddingInline: `${outerMargin}px` }}

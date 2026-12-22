@@ -26,6 +26,7 @@ import { WindowSettingsApplier } from "./always-on-top";
 import { useClampedSidebarWidth } from "./hooks/use-sidebar-width-range";
 import { useWindowControlsOverlay } from "./hooks/use-window-controls-overlay";
 import SidebarResizeHandle from "./sidebar-resize-handle";
+import { StartupDonation } from "./startup-donation";
 import { Titlebar } from "./titlebar";
 
 export function Layout() {
@@ -44,7 +45,9 @@ export function Layout() {
           isSidebarCollapsed && "bg-(--dw-editor-background)",
         )}
       >
-        <TooltipProvider>
+        {/* custom: a wide description must not stay up while the mouse moves
+        to the next button: it closes as soon as the mouse leaves its button */}
+        <TooltipProvider disableHoverableContent>
           <ThemeHandler />
           <NativeContextMenuProvider />
           <AppMenuHandler />
@@ -52,6 +55,8 @@ export function Layout() {
           {/* custom: shows a .md file opened from Windows */}
           <ExternalFileListener />
           <ExportWarningDialog />
+          {/* custom: the donation window shown at every start */}
+          <StartupDonation />
           <WindowSettingsApplier />
           <Sidebar></Sidebar>
           <SidebarResizeHandle />

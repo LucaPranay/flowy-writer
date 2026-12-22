@@ -25,6 +25,7 @@ import {
   WindowTransparencySlider,
 } from "./page-spacing-sliders";
 import { selectEditorCustomizations } from "./store/editor-selectors";
+import { StylePresets } from "./style-presets";
 import useStylePopover from "./use-style-popover";
 
 export default function StylePopover({ id }: { id: string }) {
@@ -64,11 +65,14 @@ export function StyleUI(props: {
   const { t } = useTranslation("translation", {
     keyPrefix: "editor.customizations",
   });
-  const { setFont, setColor, setWide } = useStylePopover();
+  // custom: the id comes from the caller, a .md file has none in the address
+  const { setFont, setColor, setWide } = useStylePopover(props.noteId);
   return (
     // custom: fixed width, so the menu does not change size when the Fill
     // width switch turns the longer Margin label on or off
     <div className="flex flex-col gap-2 w-[min(22.5rem,calc(100vw-2.5rem))]">
+      {/* custom: three saved looks: hold to save, click to apply */}
+      <StylePresets noteId={props.noteId} />
       {/* custom: transparency of the whole window, above the fonts */}
       <WindowTransparencySlider />
       {/* custom: text zoom, same as Ctrl +, Ctrl - and Ctrl + mouse wheel */}

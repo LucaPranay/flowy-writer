@@ -24,6 +24,8 @@ export type NoteItemProps = {
 function HeadingItem({ item, className, ...props }: NoteItemProps) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+  // custom: "All notes" has a + button that creates a page at the top level
+  const isAllNotes = item.type === "allNotesHeading";
 
   const handleClick = () => {
     const action =
@@ -56,6 +58,23 @@ function HeadingItem({ item, className, ...props }: NoteItemProps) {
           item.expanded && "rotate-90",
         )}
       />
+      {isAllNotes && (
+        <TextTooltip text="New page">
+          <button
+            type="button"
+            aria-label="New page"
+            onClick={(e) => {
+              e.stopPropagation();
+              dispatch(appSessionSlice.actions.setAllNotesViewOpen(true));
+              dispatch(createNote({ parentId: null, navigateAfter: true }));
+            }}
+            onKeyDown={(e) => e.stopPropagation()}
+            className="ml-auto hover:bg-secondary/50 size-5 rounded-[6px] hidden group-hover:flex group-focus-within:flex justify-center items-center"
+          >
+            <Plus className="size-4" />
+          </button>
+        </TextTooltip>
+      )}
     </div>
   );
 }

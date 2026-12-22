@@ -31,8 +31,8 @@ export function Titlebar() {
   const barRef = useRef<HTMLDivElement>(null);
   const barMode = useBarMode(barRef);
   const tiny = barMode === "tiny";
-  // the screen of a .md file keeps the sidebar button next to its two buttons
-  useMinimumWindowWidth(pathname === EXTERNAL_FILE_ROUTE ? 12 : 0);
+  // the screen of a .md file keeps the sidebar button next to its three buttons
+  useMinimumWindowWidth(pathname === EXTERNAL_FILE_ROUTE ? 52 : 0);
   const overlayStyle = wco.visible
     ? {
         width: isSidebarCollapsed ? wco.right : wco.right - (sidebarWidth + 1),

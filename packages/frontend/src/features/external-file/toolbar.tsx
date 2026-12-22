@@ -2,6 +2,8 @@
 import { IconBook, IconFileExport } from "@tabler/icons-react";
 import { HeaderbarButton } from "@/components/headerbar-button";
 import { TextTooltip } from "@/components/ui/tooltip";
+import { MARKDOWN_STYLE_ID } from "../editor/store/editor-selectors";
+import StylePopover from "../editor/style-popover";
 import { useNoteExport } from "../export/note-exporter";
 import { exportShownFile, useEditCopy, useNoteSource } from "./actions";
 
@@ -26,6 +28,7 @@ export function ExternalFileToolbar() {
           <IconFileExport size={20} />
         </HeaderbarButton>
       </TextTooltip>
+      <StylePopover id={MARKDOWN_STYLE_ID} />
     </div>
   );
 }

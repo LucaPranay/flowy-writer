@@ -51,8 +51,12 @@ export function getNoteExporter(store: AppStore) {
       .map(([doc, note]) => {
         const font = determineDocumentFont(
           getSettings().appearance.fonts,
-          doc.customizations.font,
-          doc.customizations.customFont,
+          // custom: a note without its own font uses the default style
+          doc.customizations.font ??
+            store.getState().settings.editor.defaultStyle?.font,
+          doc.customizations.customFont ??
+            store.getState().settings.editor.defaultStyle?.customFont ??
+            undefined,
         );
         return { doc, note, font };
       })

@@ -1,4 +1,5 @@
 import _ from "lodash";
+import type { FontStyle } from "./note-customization";
 import type { PageSize } from "./pdf";
 
 export type ThemeMode = "light" | "dark" | "system";
@@ -31,6 +32,12 @@ export const DEFAULT_EDITOR_SETTINGS = {
   preferredPageSize: "A4" as PageSize,
   showTextDirectionControls: false as boolean,
   openFilesOnDoubleClick: false as boolean,
+  /** custom: the three saved looks of the brush menu */
+  stylePresets: [] as (StylePreset | null)[],
+  /** custom: the look used by notes that have no own font or colours: the last applied preset */
+  defaultStyle: null as NoteStyle | null,
+  /** custom: what the reader chose with the brush on the screen of a read only .md file */
+  markdownStyle: null as NoteStyle | null,
   /** custom: distance in px between the text and the edge of the note area (default matches the original 64 + 16) */
   /** custom: spell check (red underline) languages, as Chromium dictionary codes */
   spellcheckLanguages: ["en-US"] as string[],
@@ -59,6 +66,25 @@ export const DEFAULT_CLIENT_SETTINGS = {
 };
 
 export type ThemeSettings = typeof DEFAULT_THEME_SETTINGS;
+/** custom: the part of a look that each note can have for itself */
+export type NoteStyle = {
+  font: FontStyle;
+  customFont: string | null;
+  textColor: string | null;
+  backgroundColor: string | null;
+  widePage: boolean;
+};
+
+/** custom: everything in the brush menu */
+export type StylePreset = NoteStyle & {
+  windowOpacity: number;
+  textZoom: number;
+  pageMargin: number;
+  paragraphSpacing: number;
+  lineSpacing: number;
+  characterSpacing: number;
+};
+
 export type EditorSettings = typeof DEFAULT_EDITOR_SETTINGS;
 export type ClientSettings = typeof DEFAULT_CLIENT_SETTINGS;
 
