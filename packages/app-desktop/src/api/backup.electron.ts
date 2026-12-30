@@ -12,17 +12,17 @@ import fse from "fs-extra";
 import { okAsync, ResultAsync } from "neverthrow";
 import { zip } from "zip-a-folder";
 import { type HandlerImplements, handler } from "@/types";
-import { db as DB } from "../db";
 import { rmIfExists } from "../lib/fs";
 import { logError } from "../lib/log";
 import {
   BACKUP_CACHE_DIR,
   DATA_DIR,
-  DATA_SNAPSHOT_DIR,
   EXPORTER_CACHE_DIR,
   RESTORE_CACHE_DIR,
+  RESTORE_PENDING_DIR,
 } from "../lib/paths";
 import { saveFile } from "./dialog";
+import { backupToDrive, restoreFromDrive } from "./drive-backup";
 
 /**
  * APIs to perform a complete workspace export.
@@ -87,9 +87,10 @@ export const BackupAPI = {
       logError(error);
     }
   },
+  // custom: the data is not replaced here. Windows keeps the database locked
+  // while the program runs, so the restored copy is set beside it and swapped
+  // in at the next start (see lib/pending-restore.ts).
   async restore(archivePath: string) {
-    let didRename = false;
-    DB.$client.close();
     try {
       await rmIfExists(RESTORE_CACHE_DIR);
       await extract(archivePath, { dir: RESTORE_CACHE_DIR });
@@ -102,36 +103,24 @@ export const BackupAPI = {
           "This file does not appear to be a valid backup archive.",
         );
 
-      // before we do anything else, we will rename the old directory so we can rollback if something goes wrong.
-      try {
-        await fse.move(DATA_DIR, DATA_SNAPSHOT_DIR, {
-          overwrite: true,
-        });
-      } catch {
-        /*empty*/
-      }
-      didRename = true;
-
-      await fse.ensureDir(DATA_DIR);
-      await fse.copy(RESTORE_CACHE_DIR, DATA_DIR, { overwrite: true });
+      // copied under another name first, so a copy cut short is never used
+      const half = `${RESTORE_PENDING_DIR}-copying`;
+      await rmIfExists(half);
+      await rmIfExists(RESTORE_PENDING_DIR);
+      await fse.copy(RESTORE_CACHE_DIR, half);
+      await fse.rename(half, RESTORE_PENDING_DIR);
 
       dialog.showMessageBoxSync({
         message:
           os.type() === "Linux"
-            ? "We restored your backup. Flowy Writer needs to relaunch for the changes to take effect."
-            : "We restored your backup, we will relaunch Flowy Writer for the changes to take effect.",
+            ? "Your backup is ready. Flowy Writer needs to relaunch to finish restoring it."
+            : "Your backup is ready. Flowy Writer will relaunch to finish restoring it.",
       });
       app.relaunch();
       app.exit();
     } catch (error) {
-      log.error("!!! Restore failed. Rolling back...");
+      log.error("!!! Restore failed.");
       logError(error);
-      if (didRename) {
-        await fse.move(DATA_SNAPSHOT_DIR, DATA_DIR, {
-          overwrite: true,
-        });
-      }
-      DB.$client.reconnect();
       dialog.showMessageBoxSync({
         type: "error",
         message:
@@ -181,5 +170,12 @@ export const BackupApiBridge: HandlerImplements<IBackupAPI> = {
   finishExport: handler(finishHtmlExport),
   chooseArchive: handler(chooseBackupArchive),
   performBackup: handler(createBackup),
+  // custom
+  backupToDrive: handler(() => ResultAsync.fromSafePromise(backupToDrive())),
+  restoreFromDrive: handler(() =>
+    ResultAsync.fromSafePromise(
+      restoreFromDrive((path) => BackupAPI.restore(path)),
+    ),
+  ),
   restoreBackup: handler(restoreBackup),
 };

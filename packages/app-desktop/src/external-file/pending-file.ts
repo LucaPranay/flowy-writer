@@ -1,16 +1,16 @@
-// custom: the .md file Windows handed to the program, waiting for the page to ask
+// custom: the .md or .txt file Windows handed to the program, waiting for the page to ask
 // for it. This file must not import Electron, so that it can be tested.
 import { existsSync, statSync } from "node:fs";
 import { extname, resolve } from "node:path";
 
-const MARKDOWN_EXTENSIONS = [".md", ".markdown"];
+const OPENABLE_EXTENSIONS = [".md", ".markdown", ".txt", ".html", ".htm"];
 
-/** The first existing Markdown file among the start arguments, as a full path. */
-export function findMarkdownArg(argv: string[], cwd: string): string | null {
+/** The first existing Markdown or text file among the start arguments, as a full path. */
+export function findFileArg(argv: string[], cwd: string): string | null {
   // argv[0] is the program itself
   for (const arg of argv.slice(1)) {
     if (arg.startsWith("-")) continue;
-    if (!MARKDOWN_EXTENSIONS.includes(extname(arg).toLowerCase())) continue;
+    if (!OPENABLE_EXTENSIONS.includes(extname(arg).toLowerCase())) continue;
     const full = resolve(cwd, arg);
     if (existsSync(full) && statSync(full).isFile()) return full;
   }

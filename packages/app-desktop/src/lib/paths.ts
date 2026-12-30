@@ -28,6 +28,8 @@ const inData = (_path: string) => join(DATA_DIR, _path);
 
 /** The folder to rollback from if a restore operation fails. */
 export const DATA_SNAPSHOT_DIR = join(DATA_ROOT, pathConfig.dir.backup);
+/** custom: a restored backup waiting for the next start. */
+export const RESTORE_PENDING_DIR = join(DATA_ROOT, "restore-pending");
 /** The directory in which note contents are stored. */
 export const NOTE_CONTENTS_DIR = inData(pathConfig.dir.documentStore);
 /** Path to the SQLite database which holds the note entries. */
@@ -92,6 +94,7 @@ const initialize = () =>
 export const Paths = {
   DATA_DIR,
   DATA_SNAPSHOT_DIR,
+  RESTORE_PENDING_DIR,
   NOTE_CONTENTS_DIR,
   DB_PATH,
   SETTINGS_PATH,

@@ -98,6 +98,9 @@ export function NoteContextMenuContainer({
           <IconMarkdown size={18} />
           Markdown
         </ContextMenuItem>
+        <ContextMenuItem onSelect={actions.exportText}>
+          Text (.txt)
+        </ContextMenuItem>
         <ContextMenuItem onSelect={actions.exportPDF}>
           <FileText size={18} />
           PDF

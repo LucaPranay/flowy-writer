@@ -22,8 +22,8 @@ import {
   selectIsWidePage,
 } from "@/features/editor/store/editor-selectors";
 import { TextDirection } from "@/features/editor/types";
-import { markdownToDocument } from "@/features/export/serializers";
 import { useAppSelector } from "@/features/store/hooks";
+import { fileToDocument } from "./file-document";
 import { ShowFileLink } from "./file-notice";
 import { useExternalFile } from "./store";
 import "@/features/editor/css/editor.css";
@@ -44,7 +44,10 @@ const readOnlyContext: IDarkwriteEditorContext = {
 };
 
 function ReadOnlyDocument({ file }: { file: ExternalFile }) {
-  const content = useMemo(() => markdownToDocument(file.content), [file]);
+  const content = useMemo(
+    () => fileToDocument(file.path, file.content),
+    [file],
+  );
   // the look chosen with the brush: font, colours, width
   const { style } = useEditorView(MARKDOWN_STYLE_ID, true);
   const widePage = useAppSelector((s) =>

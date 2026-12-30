@@ -30,6 +30,7 @@ export interface EditorMenuActions {
   exportJSON: () => DwResultAsync<string | undefined>;
   exportPDF: () => DwResultAsync<string | undefined>;
   exportMarkdown: () => DwResultAsync<string | undefined>;
+  exportText: () => void;
   importNotes: () => void;
   undo: () => void;
   redo: () => void;
@@ -62,6 +63,7 @@ export default function useEditorMenu(noteId: string): UseEditorMenuResult {
     exportJSON: () => NoteExporter.exportJSON(noteId),
     exportPDF: () => NoteExporter.exportPDF(noteId),
     exportMarkdown: () => NoteExporter.exportMarkdown(noteId),
+    exportText: () => NoteExporter.exportText(noteId),
     importNotes: importer.importNotes,
     move: () => MoveNoteDialogPortal(dispatch).showMoveNoteDialog(noteId),
     undo: () =>

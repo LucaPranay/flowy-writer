@@ -19,6 +19,7 @@ import {
 } from "@/api/dialog";
 import { writeFileUtf8 } from "@/lib/fs";
 import { type HandlerImplements, handler } from "../types/ipc-handler";
+import { decodeText } from "./decode-text";
 import { takePendingFile } from "./pending-file";
 
 type CopyRecord = { path: string; crlf: boolean; hash: string };
@@ -27,6 +28,8 @@ const hashOf = (content: string) =>
   createHash("sha256").update(content).digest("hex");
 
 const nameOf = (path: string) => basename(path, extname(path));
+
+const readText = async (path: string) => decodeText(await readFile(path));
 
 export function ExternalFileAPI(
   recordsPath: string,
@@ -43,7 +46,7 @@ export function ExternalFileAPI(
     ResultAsync.fromPromise(promise, (e) => buildDwError(message, String(e)));
 
   const readFileAt = async (path: string): Promise<ExternalFile> => {
-    const content = await readFile(path, "utf8");
+    const content = await readText(path);
     const hash = hashOf(content);
     const copy = Object.entries(await readRecords())
       .reverse()
@@ -58,7 +61,7 @@ export function ExternalFileAPI(
 
   const readPicked = async (path: string): Promise<ExternalPick> => {
     const extension = extname(path).toLowerCase();
-    if (extension === ".md" || extension === ".markdown") {
+    if (extension !== ".json") {
       return { kind: "markdown", file: await readFileAt(path) };
     }
     return {
@@ -90,7 +93,7 @@ export function ExternalFileAPI(
     try {
       const [info, content] = await Promise.all([
         stat(record.path),
-        readFile(record.path, "utf8"),
+        readText(record.path),
       ]);
       return {
         ...base,
@@ -113,8 +116,10 @@ export function ExternalFileAPI(
       showOpenDialog({
         properties: ["openFile"],
         filters: [
-          { name: "Markdown files", extensions: ["md", "markdown"] },
-          { name: "HTML files", extensions: ["html", "htm"] },
+          {
+            name: "Text, Markdown and HTML files",
+            extensions: ["md", "markdown", "txt", "html", "htm"],
+          },
           { name: "Flowy Writer JSON", extensions: ["json"] },
         ],
       })
@@ -136,18 +141,45 @@ export function ExternalFileAPI(
     ),
     listSources: handler(() =>
       result(
-        readRecords().then((records) => Object.keys(records)),
+        readRecords().then((records) =>
+          Object.entries(records).map(([id, record]) => ({
+            id,
+            extension: extname(record.path).toLowerCase(),
+          })),
+        ),
         "Could not read the list of copies.",
       ),
     ),
     saveAs: handler((content: string, sourcePath: string) =>
-      showSaveDialog({
-        defaultPath: join(
-          dirname(sourcePath),
-          `${nameOf(sourcePath)} (copy).md`,
+      // a file written out as it is keeps its kind: an .html file stays .html,
+      // a .txt file can become .md (suggested) or stay .txt
+      ResultAsync.fromSafePromise(
+        readText(sourcePath).then(
+          (original) => original === content,
+          () => false,
         ),
-        filters: [{ name: "Markdown files", extensions: ["md", "markdown"] }],
-      })
+      )
+        .andThen((untouched) => {
+          const source = extname(sourcePath).toLowerCase();
+          const asHtml = untouched && [".html", ".htm"].includes(source);
+          const markdown = {
+            name: "Markdown files",
+            extensions: ["md", "markdown"],
+          };
+          let filters = [markdown];
+          if (asHtml) {
+            filters = [{ name: "HTML files", extensions: ["html", "htm"] }];
+          } else if (untouched && source === ".txt") {
+            filters = [markdown, { name: "Text files", extensions: ["txt"] }];
+          }
+          return showSaveDialog({
+            defaultPath: join(
+              dirname(sourcePath),
+              `${nameOf(sourcePath)} (copy).${asHtml ? "html" : "md"}`,
+            ),
+            filters,
+          });
+        })
         .andThen((path) => writeFileUtf8(path, content).map(() => path))
         .orElse(whenDialogCancelled(undefined)),
     ),

@@ -128,6 +128,10 @@ export interface IDesktopAPI {
 
 export interface IBackupAPI {
   performBackup: () => ApiResult<void>;
+  /** custom: copies all data into a folder of the user's Google Drive */
+  backupToDrive: () => ApiResult<void>;
+  /** custom: replaces all data with a copy chosen from Google Drive */
+  restoreFromDrive: () => ApiResult<void>;
   pushFile: (filename: string, content: string) => ApiResult<void>;
   finishExport: () => ApiResult<void>;
   chooseArchive: () => ResultAsync<string | null, never>;
@@ -203,8 +207,8 @@ export interface IExternalFileAPI {
   takePending: () => ApiResult<ExternalFile | null>;
   rememberCopy: (path: string, content: string, noteId: string) => NoReturn;
   getSource: (noteId: string) => ApiResult<ExternalSource | null>;
-  /** the ids of all notes that were copied from a .md file */
-  listSources: () => ApiResult<string[]>;
+  /** all notes that were copied from a file, with the file's extension */
+  listSources: () => ApiResult<{ id: string; extension: string }[]>;
   /** reads a .md file again, by its path */
   read: (path: string) => ApiResult<ExternalFile>;
   /** the "Open file" dialog; null when it is cancelled */

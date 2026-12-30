@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { DarkwriteAPIClient } from "@/api/api-client";
 import { useEditorActions } from "@/features/editor/store/editor-actions";
 import { showExportToast } from "@/features/export/export-toast";
-import { markdownToDocument } from "@/features/export/serializers";
 import { navigateToNote } from "@/features/navigation/navigator";
 import { createNote } from "@/features/note/store/note.thunk";
 import { selectNoteById } from "@/features/note/store/note-selectors";
 import notify from "@/features/notifications/notify";
 import { useAppDispatch, useAppStore } from "@/features/store/hooks";
-import { EXTERNAL_FILE_ROUTE, useExternalFile } from "./store";
+import { fileToDocument } from "./file-document";
+import { EXTERNAL_FILE_ROUTE, extensionOf, useExternalFile } from "./store";
 
 /** Switches from reading the file to writing in a note made from it. */
 export function useEditCopy() {
@@ -49,7 +49,7 @@ export function useEditCopy() {
         noteId,
         JSON.stringify({
           ...(blank.isOk() ? blank.value.document : { customizations: {} }),
-          contents: markdownToDocument(file.content),
+          contents: fileToDocument(file.path, file.content),
         }),
       );
       if (saved.isErr()) {
@@ -62,7 +62,7 @@ export function useEditCopy() {
         noteId,
       );
       useExternalFile.setState({ file: { ...file, copyNoteId: noteId } });
-      useExternalFile.getState().addCopy(noteId);
+      useExternalFile.getState().addCopy(noteId, extensionOf(file.path));
     }
 
     setEditable(true);

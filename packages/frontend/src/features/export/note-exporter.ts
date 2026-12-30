@@ -12,6 +12,7 @@ import { getSettingsActions } from "../settings/store/settings-actions";
 import { useAppStore } from "../store/hooks";
 import type { AppStore } from "../store/types";
 import { showExportToast } from "./export-toast";
+import { documentToText } from "./plain-text";
 
 export async function documentBodyToHTML(
   content: EditorContent,
@@ -121,7 +122,22 @@ export function getNoteExporter(store: AppStore) {
       });
   };
 
+  // custom: words and lines only
+  const exportText = (noteId: string) =>
+    ResultAsync.combine([resolveDocument(noteId), resolveNote(noteId, store)])
+      .andThen(([content, note]) =>
+        DarkwriteAPIClient.note.export(
+          documentToText(content.contents),
+          "txt",
+          note.title,
+        ),
+      )
+      .andTee((path) => {
+        if (path) showExportToast(path);
+      });
+
   return {
+    exportText,
     exportJSON,
     exportHTML,
     exportPDF,

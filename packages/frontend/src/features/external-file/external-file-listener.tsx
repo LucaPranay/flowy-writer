@@ -16,8 +16,8 @@ export function ExternalFileListener() {
       navigate(EXTERNAL_FILE_ROUTE);
     };
     load();
-    DarkwriteAPIClient.externalFile.listSources().map((ids) => {
-      useExternalFile.getState().setCopies(ids);
+    DarkwriteAPIClient.externalFile.listSources().map((copies) => {
+      useExternalFile.getState().setCopies(copies);
     });
     return onExternalFile(load);
   }, [navigate]);

@@ -34,7 +34,7 @@ Headings, to-do lists, numbered lists, toggle lists, tables, pictures, code bloc
 
 ## 🖌️ Make it yours
 
-Set the font, colors, margins, line and paragraph spacing, text size and window transparency. Save up to three looks and switch between them with one click.
+Set the font, colors, margins, line and paragraph spacing, text size, interface text size and window transparency. Save up to three looks and switch between them with one click.
 
 <p align="center">
   <img src="res/flowy/styles.png" alt="The appearance menu with the three style buttons">
@@ -54,11 +54,15 @@ One button blurs and darkens everything on the screen except your notes. Choose 
 
 ## 📄 Read your .md files
 
-Open a Markdown file and it shows read only, so nothing changes by accident. One click makes a copy you can edit, and you can export it back as a .md file.
+Open a Markdown, text or HTML file and it shows read only, so nothing changes by accident. One click makes a copy you can edit, and you can export it back as a .md file.
 
 <p align="center">
   <img src="res/flowy/markdown.png" alt="A Markdown file opened read only">
 </p>
+
+## 💾 Back up to Google Drive
+
+Settings > Workspace has buttons to back up all your notes to your own Google Drive and to restore them. For now, each person who uses it needs their own free Google registration. The steps are in [All features](docs/FEATURES.md#google-drive-backup).
 
 ## Install
 
@@ -68,10 +72,11 @@ To move your notes from Darkwrite, close it and copy the folder `%APPDATA%\Darkw
 
 ## Privacy
 
-Flowy Writer has no account and no tracking. Your notes, pictures and settings stay in `%APPDATA%\Flowy Writer` on your PC. The code has no analytics or crash reporting (checked in the source). It contacts the internet in only two cases:
+Flowy Writer has no account and no tracking. Your notes, pictures and settings stay in `%APPDATA%\Flowy Writer` on your PC. The code has no analytics or crash reporting (checked in the source). It contacts the internet in these cases:
 
 - The update check, once at start, asks `api.github.com` for the latest release of this repository. Turn it off in Settings > Workspace with "Check for updates on startup".
 - A spell check language downloads its dictionary the first time you use it.
+- Google Drive backup, only when you press one of its buttons. Flowy Writer signs in with your own Google account and sees only the files it created there. The sign-in is kept encrypted on your PC.
 
 Links you click and web addresses you put into notes open in your browser or load from their own sites, as in any notes app.
 

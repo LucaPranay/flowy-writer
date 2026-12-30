@@ -88,6 +88,20 @@ Keys:
 
 Not included: comments, tabs, mentions, databases, selecting blocks with Esc, and Ctrl+Alt+T for opening all toggles. The last one is left out on purpose: on keyboards with an AltGr key, such as the Romanian one, Ctrl+Alt is how letters like "ț" are typed.
 
+## Google Drive backup
+
+"Back up to Drive" puts a zip of all your notes in a folder named "Flowy backup" in your Google Drive. "Restore from Drive" lists the newest six copies and replaces your notes with the one you pick. The notes you had before are kept in a folder next to the data folder.
+
+The first time, Flowy Writer asks for a registration file from Google. You make it once, for free:
+
+1. Open https://console.cloud.google.com/auth/overview/personal with the Google account where you want the copies.
+2. Follow the steps for a personal app, choose "Desktop app" and give it a name.
+3. Download the JSON file.
+4. Turn on the "Google Drive API" for the same project.
+5. In Flowy Writer press "Back up to Drive", choose the JSON file and allow access in the browser.
+
+This kind of registration works only for the account that made it. Keep the JSON file to yourself.
+
 ## Install on Windows
 
 Download `Flowy Writer.Writer-Installer.exe` (GitHub shows the spaces in the name as dots) from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning.
@@ -123,5 +137,6 @@ Release history of the features above:
 - 1.17.0: new name, Flowy Writer, and an icon without letters. A page with subpages lists them under its title (1.17.1).
 - 1.19.1: live blur as a second kind of focus mode; an arrow and a subnote count for notes with subnotes in the left bar; style buttons written in their saved font.
 - 1.19.2: focus mode darkness up to 100%, and clearer texts in its settings.
+- 1.20.1: .txt and .html files open read only, export as plain text, Google Drive backup and restore, a size setting for the interface text, and a fix for Restore on Windows. It includes the work done since 1.19.2.
 
 Each release on the Releases page has the installer attached.

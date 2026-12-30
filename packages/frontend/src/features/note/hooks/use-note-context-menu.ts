@@ -25,6 +25,7 @@ export const useNoteContextMenu = (noteId: string) => {
   };
 
   const exportMarkdown = () => exporter.exportMarkdown(noteId);
+  const exportText = () => exporter.exportText(noteId);
 
   const newSubpage = () => {
     if (!note) return;
@@ -53,5 +54,6 @@ export const useNoteContextMenu = (noteId: string) => {
     move,
     openInCenter,
     exportMarkdown,
+    exportText,
   };
 };

@@ -1,5 +1,5 @@
 import { app, BrowserWindow, dialog } from "electron";
-import { findMarkdownArg, setPendingFile } from "./external-file/pending-file";
+import { findFileArg, setPendingFile } from "./external-file/pending-file";
 import { init } from "./init";
 import { pathConfig } from "./metadata.json";
 import { migrateFromOldName } from "./rename-migration";
@@ -21,7 +21,7 @@ if (app.isPackaged && !process.env.DARKWRITE_ROOT_OVERRIDE) {
 }
 
 // custom: "Open with" in Windows starts the program with the file as argument
-const openedFile = findMarkdownArg(process.argv, process.cwd());
+const openedFile = findFileArg(process.argv, process.cwd());
 
 const lock = app.requestSingleInstanceLock({ file: openedFile });
 

@@ -289,13 +289,14 @@ export async function isDescendantAsync(
   return true;
 }
 
-export type NoteExportFormat = "md" | "html" | "json";
+export type NoteExportFormat = "md" | "html" | "json" | "txt";
 
 //FIXME: Substitute this with translation keys
 export const FileFormatMap: Record<NoteExportFormat, string> = {
   html: "HTML document",
   json: "JSON document",
   md: "Markdown document",
+  txt: "Text document",
 };
 
 export type NoteImportResult = {

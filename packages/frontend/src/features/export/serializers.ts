@@ -1,5 +1,5 @@
 import { MarkdownConverter, type Note } from "@darkwrite/common";
-import { generateHTML as tiptapHTML } from "@tiptap/html";
+import { generateJSON, generateHTML as tiptapHTML } from "@tiptap/html";
 import { MarkdownManager } from "@tiptap/markdown";
 import _ from "lodash";
 import { DarkwriteAPIClient } from "@/api/api-client";
@@ -63,6 +63,10 @@ const safeDocument = (content: EditorContent): EditorContent => {
   copy.content ??= [];
   return copy;
 };
+
+// custom: an .html file as a page; its scripts and styles are left behind
+export const htmlToDocument = (html: string): EditorContent =>
+  safeDocument(generateJSON(html, defaultExtensions) as EditorContent);
 
 export const generateHTML = (content: EditorContent) => {
   return tiptapHTML(safeDocument(content), defaultExtensions);

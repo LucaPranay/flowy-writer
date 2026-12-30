@@ -1,6 +1,13 @@
 import type { Workspace } from "@darkwrite/common";
 import { IconEdit } from "@tabler/icons-react";
-import { Archive, FolderDown, Languages, X } from "lucide-react";
+import {
+  Archive,
+  CloudDownload,
+  CloudUpload,
+  FolderDown,
+  Languages,
+  X,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -377,6 +384,21 @@ export default function WorkspaceSettings() {
               {t("settings.workspace.backupButton")}
             </Button>
             <RestoreDataDialog />
+          </div>
+        </div>
+        <hr />
+        {/* custom */}
+        <div className="flex justify-between items-center gap-4">
+          <span>{t("settings.workspace.driveBackupText")}</span>
+          <div className="flex gap-2">
+            <Button variant={"secondary"} onClick={backup.startDriveBackup}>
+              <CloudUpload size={20} />
+              {t("settings.workspace.driveBackupButton")}
+            </Button>
+            <Button variant={"secondary"} onClick={backup.startDriveRestore}>
+              <CloudDownload size={20} />
+              {t("settings.workspace.driveRestoreButton")}
+            </Button>
           </div>
         </div>
       </SettingsCard>

@@ -2,6 +2,7 @@ import { FocusModeSettings } from "./focus-settings";
 import FontSettings from "./font-settings";
 import { ThemeChooser } from "./theme-chooser";
 import ThemeModeToggle from "./theme-mode-toggle";
+import { UiScaleSettings } from "./ui-scale-settings";
 import { WindowFrameSettings } from "./window-frame";
 
 export default function AppearanceSettings() {
@@ -10,6 +11,8 @@ export default function AppearanceSettings() {
       <ThemeModeToggle />
       <ThemeChooser />
       <FontSettings />
+      {/* custom */}
+      <UiScaleSettings />
       <WindowFrameSettings />
       <FocusModeSettings />
     </div>

@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { DarkwriteAPIClient } from "@/api/api-client";
 import { EditorContext } from "../editor/store/editor-context";
 import { openFileAgain, useNoteSource } from "./actions";
+import { extensionOf } from "./store";
 
 const linkClass =
   "underline underline-offset-2 hover:opacity-100 cursor-pointer";
@@ -38,7 +39,12 @@ export function FileCopyNotice() {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm select-none">
       <span className="opacity-70">
-        Copy of <b>{source.name}.md</b> · the original file is not changed
+        Copy of{" "}
+        <b>
+          {source.name}
+          {extensionOf(source.path)}
+        </b>{" "}
+        · the original file is not changed
       </span>
       {source.status !== "missing" && <ShowFileLink path={source.path} />}
       {source.status === "changed" && (

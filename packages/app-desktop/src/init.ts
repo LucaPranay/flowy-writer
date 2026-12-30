@@ -29,6 +29,7 @@ import { isDev } from "./lib/dev";
 import { DocumentFileStore } from "./lib/document-store";
 import { CURRENT_VERSION, OnboardingService } from "./lib/onboarding-state";
 import { Paths } from "./lib/paths";
+import { applyPendingRestore } from "./lib/pending-restore";
 import { updateCheckHandler } from "./lib/update";
 import { FileLinkAPI } from "./link/file-link.handler";
 import { FileLinkService } from "./link/file-link.service";
@@ -115,6 +116,18 @@ export async function init() {
     Paths.ONBOARD_FLAG_PATH,
     Paths.VERSION_FLAG_PATH,
   );
+
+  // custom: a restore waiting from the last run, before anything is opened
+  try {
+    const kept = applyPendingRestore(Paths.DATA_DIR, Paths.RESTORE_PENDING_DIR);
+    if (kept) log.info("Backup restored. Replaced data kept in", kept);
+  } catch (error) {
+    log.error(error);
+    dialog.showErrorBox(
+      "Flowy Writer could not restore the backup",
+      `Your notes were left as they were.\n${String(error)}`,
+    );
+  }
 
   const initializationResult = await Paths.initialize()
     .orElse((err) => bail(err))

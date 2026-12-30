@@ -17,23 +17,23 @@ strong {
   /* custom: heading sizes follow the text zoom (same sizes as text-3xl, text-2xl, text-lg at 100%) */
   h1 {
     @apply font-bold;
-    font-size: calc(1.875rem * var(--dw-text-zoom, 1));
+    font-size: calc(1.875rem * var(--dw-text-zoom, 1) / var(--dw-ui-scale, 1));
     line-height: 1.2;
   }
 
   h2 {
     @apply font-bold;
-    font-size: calc(1.5rem * var(--dw-text-zoom, 1));
+    font-size: calc(1.5rem * var(--dw-text-zoom, 1) / var(--dw-ui-scale, 1));
     line-height: 1.3333333;
   }
   h3 {
     @apply font-bold;
-    font-size: calc(1.125rem * var(--dw-text-zoom, 1));
+    font-size: calc(1.125rem * var(--dw-text-zoom, 1) / var(--dw-ui-scale, 1));
     line-height: 1.5555556;
   }
   h4 {
     @apply font-semibold;
-    font-size: calc(1.125rem * var(--dw-text-zoom, 1));
+    font-size: calc(1.125rem * var(--dw-text-zoom, 1) / var(--dw-ui-scale, 1));
     line-height: 1.5555556;
   }
   hr {

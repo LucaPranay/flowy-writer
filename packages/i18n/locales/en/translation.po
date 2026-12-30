@@ -142,6 +142,27 @@ msgstr "Backup and restore data"
 msgid "settings.workspace.backupButton"
 msgstr "Backup"
 
+msgid "settings.workspace.driveBackupText"
+msgstr "Google Drive Backup & Restore"
+
+msgid "settings.workspace.driveBackupButton"
+msgstr "Back up to Drive"
+
+msgid "settings.workspace.driveRestoreButton"
+msgstr "Restore from Drive"
+
+msgid "settings.appearance.uiSize"
+msgstr "Interface text size"
+
+msgid "settings.appearance.uiSizeSmaller"
+msgstr "Smaller interface text"
+
+msgid "settings.appearance.uiSizeLarger"
+msgstr "Larger interface text"
+
+msgid "settings.appearance.uiSizeReset"
+msgstr "Back to 100%"
+
 msgid "settings.workspace.restoreButton"
 msgstr "Restore"
 

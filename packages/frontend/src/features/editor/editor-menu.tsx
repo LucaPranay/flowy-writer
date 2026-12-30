@@ -189,6 +189,13 @@ function EditorMenuContent({
               keeps="Plain text that works anywhere. Colours and alignment are not kept."
             />
           </DropdownMenuItem>
+          <DropdownMenuItem onSelect={actions.exportText}>
+            <FileText size={18} />
+            <ExportChoice
+              name="Text (.txt)"
+              keeps="Only the words and lines."
+            />
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={actions.exportJSON}>
             <FileText size={18} />
             <ExportChoice

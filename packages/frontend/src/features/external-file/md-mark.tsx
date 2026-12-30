@@ -1,15 +1,15 @@
-// custom: a small ".md" mark next to a note that was copied from a .md file
-import { useIsFileCopy } from "./store";
+// custom: a small ".md" or ".txt" mark next to a note copied from a file
+import { useCopyExtension } from "./store";
 
 export function MdMark({ noteId }: { noteId: string }) {
-  const isCopy = useIsFileCopy(noteId);
-  if (!isCopy) return null;
+  const extension = useCopyExtension(noteId);
+  if (!extension) return null;
   return (
     <span
-      title="Copy of a .md file"
+      title={`Copy of a ${extension} file`}
       className="shrink-0 rounded border border-current px-1 text-[10px] leading-4 opacity-60 select-none"
     >
-      .md
+      {extension}
     </span>
   );
 }

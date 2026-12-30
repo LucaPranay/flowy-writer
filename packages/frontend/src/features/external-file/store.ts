@@ -5,22 +5,27 @@ import { create } from "zustand";
 
 export const useExternalFile = create<{
   file: ExternalFile | null;
-  /** ids of the notes copied from a .md file */
-  copies: Set<string>;
+  /** notes copied from a file: note id to the file's extension */
+  copies: Map<string, string>;
   setFile: (file: ExternalFile) => void;
-  setCopies: (ids: string[]) => void;
-  addCopy: (id: string) => void;
+  setCopies: (copies: { id: string; extension: string }[]) => void;
+  addCopy: (id: string, extension: string) => void;
 }>((set) => ({
   file: null,
-  copies: new Set(),
+  copies: new Map(),
   setFile: (file) => set({ file }),
-  setCopies: (ids) => set({ copies: new Set(ids) }),
-  addCopy: (id) => set((state) => ({ copies: new Set([...state.copies, id]) })),
+  setCopies: (copies) =>
+    set({ copies: new Map(copies.map((c) => [c.id, c.extension])) }),
+  addCopy: (id, extension) =>
+    set((state) => ({ copies: new Map([...state.copies, [id, extension]]) })),
 }));
 
-/** True for a note that was copied from a .md file. */
-export const useIsFileCopy = (noteId: string) =>
-  useExternalFile((state) => state.copies.has(noteId));
+export const extensionOf = (path: string) =>
+  /\.[^.\\/]+$/.exec(path)?.[0].toLowerCase() ?? "";
+
+/** The extension of the file a note was copied from, if it was. */
+export const useCopyExtension = (noteId: string) =>
+  useExternalFile((state) => state.copies.get(noteId));
 
 export const EXTERNAL_FILE_ROUTE = "/file";
 
