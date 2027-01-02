@@ -4,6 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "google-client.json"],
       "outputs": ["dist/**", "dist-electron/**"]
     },
     "typecheck": {

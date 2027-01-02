@@ -6,6 +6,7 @@ import {
   CloudUpload,
   FolderDown,
   Languages,
+  LoaderCircle,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -392,12 +393,24 @@ export default function WorkspaceSettings() {
           <span>{t("settings.workspace.driveBackupText")}</span>
           <div className="flex gap-2">
             <Button variant={"secondary"} onClick={backup.startDriveBackup}>
-              <CloudUpload size={20} />
-              {t("settings.workspace.driveBackupButton")}
+              {backup.isBackingUpToDrive ? (
+                <LoaderCircle size={20} className="animate-spin" />
+              ) : (
+                <CloudUpload size={20} />
+              )}
+              {backup.isBackingUpToDrive
+                ? t("settings.workspace.driveBackupBusy")
+                : t("settings.workspace.driveBackupButton")}
             </Button>
             <Button variant={"secondary"} onClick={backup.startDriveRestore}>
-              <CloudDownload size={20} />
-              {t("settings.workspace.driveRestoreButton")}
+              {backup.isRestoringFromDrive ? (
+                <LoaderCircle size={20} className="animate-spin" />
+              ) : (
+                <CloudDownload size={20} />
+              )}
+              {backup.isRestoringFromDrive
+                ? t("settings.workspace.driveRestoreBusy")
+                : t("settings.workspace.driveRestoreButton")}
             </Button>
           </div>
         </div>

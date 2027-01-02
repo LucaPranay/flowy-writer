@@ -80,7 +80,8 @@ export function NoteMetadataEditors() {
         </div>
       </div>
       <div />
-      <TitleEditField />
+      {/* custom: a new field for each page, so it decides focus for that page */}
+      <TitleEditField key={noteId} />
       <hr className="border-(--dw-editor-foreground)/25" />
     </>
   );

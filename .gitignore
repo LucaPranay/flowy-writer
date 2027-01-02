@@ -37,3 +37,5 @@ coverage
 vite.config.ts.timestamp-*
 .turbo
 .direnv/
+# custom: the program's Google registration, used only while building
+google-client.json

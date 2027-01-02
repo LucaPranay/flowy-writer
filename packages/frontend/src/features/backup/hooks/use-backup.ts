@@ -10,20 +10,30 @@ export default function useBackup() {
     DarkwriteAPIClient.backup.performBackup().then(() => setIsWorking(false));
   };
 
-  // custom
-  const startDriveBackup = () => {
+  // custom: the buttons show that work is going on. Counted, because a click
+  // while a job runs (to start a stuck sign-in over) answers at once.
+  const [driveBackups, setDriveBackups] = useState(0);
+  const [driveRestores, setDriveRestores] = useState(0);
+
+  const startDriveBackup = async () => {
     flushPendingEditorSaves();
-    DarkwriteAPIClient.backup.backupToDrive();
+    setDriveBackups((n) => n + 1);
+    await DarkwriteAPIClient.backup.backupToDrive();
+    setDriveBackups((n) => n - 1);
   };
 
-  const startDriveRestore = () => {
+  const startDriveRestore = async () => {
     flushPendingEditorSaves();
-    DarkwriteAPIClient.backup.restoreFromDrive();
+    setDriveRestores((n) => n + 1);
+    await DarkwriteAPIClient.backup.restoreFromDrive();
+    setDriveRestores((n) => n - 1);
   };
 
   return {
     startDriveRestore,
     startDriveBackup,
+    isBackingUpToDrive: driveBackups > 0,
+    isRestoringFromDrive: driveRestores > 0,
     startBackup,
     isWorking,
   };

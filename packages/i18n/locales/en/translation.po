@@ -151,6 +151,12 @@ msgstr "Back up to Drive"
 msgid "settings.workspace.driveRestoreButton"
 msgstr "Restore from Drive"
 
+msgid "settings.workspace.driveBackupBusy"
+msgstr "Backing up…"
+
+msgid "settings.workspace.driveRestoreBusy"
+msgstr "Working…"
+
 msgid "settings.appearance.uiSize"
 msgstr "Interface text size"
 

@@ -92,15 +92,9 @@ Not included: comments, tabs, mentions, databases, selecting blocks with Esc, an
 
 "Back up to Drive" puts a zip of all your notes in a folder named "Flowy backup" in your Google Drive. "Restore from Drive" lists the newest six copies and replaces your notes with the one you pick. The notes you had before are kept in a folder next to the data folder.
 
-The first time, Flowy Writer asks for a registration file from Google. You make it once, for free:
+The first time, your browser opens Google's sign-in page. Choose the account where you want the copies and allow access. Flowy Writer sees only the files it created in your Drive.
 
-1. Open https://console.cloud.google.com/auth/overview/personal with the Google account where you want the copies.
-2. Follow the steps for a personal app, choose "Desktop app" and give it a name.
-3. Download the JSON file.
-4. Turn on the "Google Drive API" for the same project.
-5. In Flowy Writer press "Back up to Drive", choose the JSON file and allow access in the browser.
-
-This kind of registration works only for the account that made it. Keep the JSON file to yourself.
+If you build Flowy Writer yourself, your build has no Google registration of its own: it asks for the JSON file of a Google "Desktop app" client, with the Google Drive API turned on.
 
 ## Install on Windows
 

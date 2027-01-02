@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import chalk from "chalk";
 import { build, defineConfig, type InlineConfig } from "vite";
@@ -11,6 +12,14 @@ const resolve = {
 };
 
 const DISTDIR = path.resolve("dist-electron");
+
+// custom: the program's own Google registration, so that nobody has to bring a
+// file. It is read when the program is built and never goes to GitHub. Without
+// it the program asks for the file, as before.
+const GOOGLE_CLIENT_FILE = path.resolve("google-client.json");
+const googleClient = existsSync(GOOGLE_CLIENT_FILE)
+  ? readFileSync(GOOGLE_CLIENT_FILE, "utf-8")
+  : "";
 
 const preloadConfig: InlineConfig = {
   resolve,
@@ -59,6 +68,7 @@ export default defineConfig({
         },
         vite: {
           resolve,
+          define: { __GOOGLE_CLIENT_FILE__: JSON.stringify(googleClient) },
           build: {
             outDir: path.resolve(DISTDIR),
             rolldownOptions: {

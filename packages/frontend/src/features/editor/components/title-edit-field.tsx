@@ -1,5 +1,5 @@
 import { cleanNoteTitle } from "@darkwrite/common";
-import { use } from "react";
+import { use, useState } from "react";
 import { useTranslation } from "react-i18next";
 import DynamicTextarea from "@/components/dynamic-textarea";
 import { EditorContext } from "@/features/editor/store/editor-context";
@@ -16,6 +16,11 @@ export function TitleEditField() {
   const titleUpdater = useTitleUpdater(noteId);
   const title = useAppSelector((s) => selectNoteTitle(s, noteId));
   const { t } = useTranslation();
+  // custom: a page that reopens further down is not pulled back to its title.
+  // Decided once, when the page opens: the saved place disappears as soon as the
+  // page is back at the top, and asking again moved the cursor to the title in
+  // the middle of typing.
+  const [focusOnOpen] = useState(() => !hasSavedScroll(noteId));
 
   return (
     <DynamicTextarea
@@ -23,8 +28,7 @@ export function TitleEditField() {
       defaultValue={title}
       preventNewline
       placeholder={t("defaults.pageTitle")}
-      // custom: a page that reopens further down is not pulled back to its title
-      autoFocus={!hasSavedScroll(noteId)}
+      autoFocus={focusOnOpen}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           emitEditorEvent({

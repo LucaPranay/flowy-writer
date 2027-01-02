@@ -28,8 +28,9 @@ export default function DynamicTextarea(props: DynamicTextareaProps) {
   const sidebarState = useLocalStore((s) => s.isSidebarCollapsed);
   const width = useEditorStore((s) => s.width);
   const { preventNewline, className, autoFocus, ...attributes } = props;
+  // custom: focus only when the field appears. A later change of `autoFocus`
+  // must never take the cursor away from where the user is typing.
   useLayoutEffect(() => {
-    adjustHeight();
     requestAnimationFrame(() => {
       if (autoFocus && ref.current) {
         // custom: focusing must not move the page
@@ -40,6 +41,10 @@ export default function DynamicTextarea(props: DynamicTextareaProps) {
         );
       }
     });
+  }, []);
+
+  useLayoutEffect(() => {
+    adjustHeight();
     const resize = () => {
       adjustHeight();
     };
@@ -47,7 +52,7 @@ export default function DynamicTextarea(props: DynamicTextareaProps) {
     return () => {
       window.removeEventListener("resize", resize);
     };
-  }, [autoFocus]);
+  }, []);
 
   useLayoutEffect(() => {
     adjustHeight();

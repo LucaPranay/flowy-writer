@@ -13,6 +13,7 @@ import {
   listBackups,
   parseClientFile,
   signIn,
+  signInIsOutdated,
   uploadBackup,
 } from "../lib/google-drive";
 import { logError } from "../lib/log";
@@ -21,6 +22,9 @@ import { DATA_DIR, Paths } from "../lib/paths";
 type Saved = { client: GoogleClient; refreshToken?: string };
 
 const SAVED_PATH = Paths.inRoot("google-drive.bin");
+/** the registration built into the program, if this build has one */
+declare const __GOOGLE_CLIENT_FILE__: string;
+const BUILT_IN = parseClientFile(__GOOGLE_CLIENT_FILE__);
 /** set while the browser's answer is awaited */
 let waiting: AbortController | undefined;
 
@@ -75,8 +79,13 @@ async function zipData(): Promise<Uint8Array<ArrayBuffer>> {
 /** a key to the Drive, signing in first when needed; null when given up */
 async function openDrive(): Promise<string | null> {
   let saved = await load();
+  // a sign-in made with another registration is set aside, not deleted
+  if (signInIsOutdated(saved, BUILT_IN)) {
+    await fse.move(SAVED_PATH, `${SAVED_PATH}.old`, { overwrite: true });
+    saved = null;
+  }
   if (!saved) {
-    const client = await chooseClient();
+    const client = BUILT_IN ?? (await chooseClient());
     if (!client) return null;
     saved = { client };
     await save(saved);
@@ -142,7 +151,7 @@ async function attempt(failure: string, job: () => Promise<void>) {
     if (error instanceof GoogleError && error.code === "invalid_client") {
       await fse.rm(SAVED_PATH, { force: true });
     }
-    await dialog.showMessageBox({
+    void dialog.showMessageBox({
       type: "error",
       message: failure,
       detail: error instanceof Error ? error.message : String(error),
@@ -156,7 +165,7 @@ export const backupToDrive = () =>
     if (!accessToken) return;
     const name = backupFileName();
     await uploadBackup(accessToken, name, await zipData());
-    await dialog.showMessageBox({
+    void dialog.showMessageBox({
       message: "The backup is in Google Drive.",
       detail: `Folder "${BACKUP_FOLDER_NAME}", file "${name}".`,
     });
@@ -171,7 +180,7 @@ export const restoreFromDrive = (
     if (!accessToken) return;
     const backups = await listBackups(accessToken);
     if (!backups.length) {
-      await dialog.showMessageBox({
+      void dialog.showMessageBox({
         message: "There is no backup in Google Drive yet.",
       });
       return;

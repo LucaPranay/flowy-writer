@@ -7,6 +7,7 @@ import {
   listBackups,
   parseClientFile,
   signIn,
+  signInIsOutdated,
   uploadBackup,
 } from "./google-drive";
 
@@ -129,5 +130,26 @@ describe("google drive backup", () => {
     expect(backupFileName(new Date(2026, 11, 30, 9, 5, 7))).toBe(
       "Flowy backup 2026-12-30 09-05-07.zip",
     );
+  });
+});
+
+describe("signInIsOutdated", () => {
+  const built = { clientId: "built", clientSecret: "s" };
+  const other = { client: { clientId: "other", clientSecret: "s" } };
+
+  it("keeps everything when the program has no registration of its own", () => {
+    expect(signInIsOutdated(other, null)).toBe(false);
+  });
+
+  it("has nothing to set aside before the first sign-in", () => {
+    expect(signInIsOutdated(null, built)).toBe(false);
+  });
+
+  it("keeps a sign-in made with the built-in registration", () => {
+    expect(signInIsOutdated({ client: built }, built)).toBe(false);
+  });
+
+  it("sets aside a sign-in made with another registration", () => {
+    expect(signInIsOutdated(other, built)).toBe(true);
   });
 });

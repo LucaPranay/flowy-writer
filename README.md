@@ -62,7 +62,7 @@ Open a Markdown, text or HTML file and it shows read only, so nothing changes by
 
 ## 💾 Back up to Google Drive
 
-Settings > Workspace has buttons to back up all your notes to your own Google Drive and to restore them. For now, each person who uses it needs their own free Google registration. The steps are in [All features](docs/FEATURES.md#google-drive-backup).
+Settings > Workspace has buttons to back up all your notes to your own Google Drive and to restore them. The first time, your browser opens so you can choose your Google account and allow access. [More about the backup](docs/FEATURES.md#google-drive-backup) and the [privacy policy](https://lucapranay.github.io/flowy-writer/privacy.html).
 
 ## Install
 

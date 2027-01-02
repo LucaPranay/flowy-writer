@@ -41,6 +41,17 @@ export function parseClientFile(text: string): GoogleClient | null {
   }
 }
 
+/**
+ * Whether a remembered sign-in belongs to another registration than the one
+ * built into this program, so it can no longer be used.
+ */
+export function signInIsOutdated(
+  saved: { client: GoogleClient } | null,
+  builtIn: GoogleClient | null,
+): boolean {
+  return !!saved && !!builtIn && saved.client.clientId !== builtIn.clientId;
+}
+
 async function readJson(response: Response) {
   const body = await response.json().catch(() => ({}));
   if (response.ok) return body;
